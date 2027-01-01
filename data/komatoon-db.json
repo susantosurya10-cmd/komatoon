@@ -1,0 +1,304 @@
+{
+  "series": [
+    {
+      "id": "series-whisper-of-olehsari",
+      "slug": "whisper-of-olehsari",
+      "title": "Whisper of Olehsari",
+      "creator": "Yuli",
+      "genre": "Budaya & Misteri",
+      "scheduleDay": "Kamis",
+      "coverUrl": "/src/assets/images/cover_whisper_olehsari_1798814938536.jpg",
+      "bannerUrl": "/src/assets/images/hero_whisper_clean_1798814982309.jpg",
+      "synopsis": "Di SMP Lentera Kelas 7A, Elora si cantik yang mudah cemas, Samu si andalan serba tahu, dan Syarla yang pendiam namun penuh kejutan mendapat tugas IPS tentang keberagaman budaya Banyuwangi. Pilihan mereka jatuh pada ritual sakral Seblang Olehsari — dan di sanalah kisah hangat penuh tradisi dimulai.",
+      "rating": 9.8,
+      "viewsCount": 148201,
+      "likesCount": 24500,
+      "subscribersCount": 18940,
+      "isFeatured": true,
+      "isOngoing": true,
+      "updatedAt": "2026-12-28T08:00:00.000Z",
+      "episodes": [
+        {
+          "id": "ep-whisper-01",
+          "seriesId": "series-whisper-of-olehsari",
+          "episodeNumber": 1,
+          "title": "Tugas Budaya Banyuwangi",
+          "creatorNote": "Selamat datang di Episode 1 Whisper of Olehsari! Komik ini diangkat langsung dari naskah episode_1_compressed.pdf (12 halaman penuh). Semoga kisah Elora, Samu, dan Syarla mengenal Seblang Olehsari bisa menghibur dan mengenalkan budaya Banyuwangi.",
+          "thumbnailUrl": "/comic-pages/whisper-of-olehsari/ep1/page-04.jpg",
+          "status": "published",
+          "publishedAt": "2026-12-28T08:00:00.000Z",
+          "viewsCount": 148201,
+          "likesCount": 24500,
+          "commentsCount": 3,
+          "panels": [
+            {
+              "id": "panel-whisper-ep1-01",
+              "orderIndex": 0,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-01.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-01.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            },
+            {
+              "id": "panel-whisper-ep1-02",
+              "orderIndex": 1,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-02.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-02.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            },
+            {
+              "id": "panel-whisper-ep1-03",
+              "orderIndex": 2,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-03.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-03.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            },
+            {
+              "id": "panel-whisper-ep1-04",
+              "orderIndex": 3,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-04.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-04.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            },
+            {
+              "id": "panel-whisper-ep1-05",
+              "orderIndex": 4,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-05.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-05.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            },
+            {
+              "id": "panel-whisper-ep1-06",
+              "orderIndex": 5,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-06.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-06.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            },
+            {
+              "id": "panel-whisper-ep1-07",
+              "orderIndex": 6,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-07.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-07.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            },
+            {
+              "id": "panel-whisper-ep1-08",
+              "orderIndex": 7,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-08.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-08.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            },
+            {
+              "id": "panel-whisper-ep1-09",
+              "orderIndex": 8,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-09.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-09.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            },
+            {
+              "id": "panel-whisper-ep1-10",
+              "orderIndex": 9,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-10.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-10.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            },
+            {
+              "id": "panel-whisper-ep1-11",
+              "orderIndex": 10,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-11.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-11.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            },
+            {
+              "id": "panel-whisper-ep1-12",
+              "orderIndex": 11,
+              "imageUrl": "/comic-pages/whisper-of-olehsari/ep1/page-12.jpg",
+              "fileName": "whisper-of-olehsari-ep1-page-12.jpg",
+              "fileSizeBytes": 620000,
+              "width": 900,
+              "height": 1700
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "series-langit-kotagede",
+      "slug": "langit-kotagede",
+      "title": "Langit Kotagede",
+      "creator": "Raka Mahendra",
+      "genre": "Slice of Life",
+      "scheduleDay": "Senin",
+      "coverUrl": "/src/assets/images/cover_langit_jogja_1798814939771.jpg",
+      "synopsis": "Dira, ilustrator muda yang pindah ke sudut tenang Yogyakarta, menemukan cerita-cerita kecil di balik toko batik tua, kedai kopi sore, dan gang-gang penuh bunga bugenvil.",
+      "rating": 9.6,
+      "viewsCount": 92400,
+      "likesCount": 14120,
+      "subscribersCount": 11200,
+      "isFeatured": false,
+      "isOngoing": true,
+      "updatedAt": "2026-12-26T08:00:00.000Z",
+      "episodes": [
+        {
+          "id": "ep-kotagede-01",
+          "seriesId": "series-langit-kotagede",
+          "episodeNumber": 1,
+          "title": "Sore Pertama di Gang Batik",
+          "creatorNote": "Episode pembuka sedang disiapkan dalam format strip panjang. Silakan upload panel baru lewat Upload Episode!",
+          "thumbnailUrl": "/src/assets/images/cover_langit_jogja_1798814939771.jpg",
+          "status": "published",
+          "publishedAt": "2026-12-26T08:00:00.000Z",
+          "viewsCount": 92400,
+          "likesCount": 14120,
+          "commentsCount": 1,
+          "panels": [
+            {
+              "id": "panel-kotagede-ep1-01",
+              "orderIndex": 0,
+              "imageUrl": "/src/assets/images/cover_langit_jogja_1798814939771.jpg",
+              "fileName": "langit-kotagede-ep1-cover.jpg",
+              "fileSizeBytes": 510000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "series-panah-nusantara",
+      "slug": "panah-nusantara",
+      "title": "Panah Nusantara",
+      "creator": "Bima Wijaya",
+      "genre": "Aksi & Fantasi",
+      "scheduleDay": "Sabtu",
+      "coverUrl": "/src/assets/images/cover_pendekar_bima_1798814938673.jpg",
+      "synopsis": "Ketika kabut kuno menyelimuti terasering vulkanik, seorang pemanah muda berselempang tenun ikat mewarisi busur cahaya penjaga keseimbangan kepulauan.",
+      "rating": 9.7,
+      "viewsCount": 118900,
+      "likesCount": 19380,
+      "subscribersCount": 15650,
+      "isFeatured": false,
+      "isOngoing": true,
+      "updatedAt": "2026-12-25T08:00:00.000Z",
+      "episodes": [
+        {
+          "id": "ep-panah-01",
+          "seriesId": "series-panah-nusantara",
+          "episodeNumber": 1,
+          "title": "Bara di Atas Kabut",
+          "creatorNote": "Pratinjau perdana Panah Nusantara. Kreator dapat menambahkan halaman episode baru kapan saja.",
+          "thumbnailUrl": "/src/assets/images/cover_pendekar_bima_1798814938673.jpg",
+          "status": "published",
+          "publishedAt": "2026-12-25T08:00:00.000Z",
+          "viewsCount": 118900,
+          "likesCount": 19380,
+          "commentsCount": 0,
+          "panels": [
+            {
+              "id": "panel-panah-ep1-01",
+              "orderIndex": 0,
+              "imageUrl": "/src/assets/images/cover_pendekar_bima_1798814938673.jpg",
+              "fileName": "panah-nusantara-ep1-cover.jpg",
+              "fileSizeBytes": 540000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "series-dapur-mbak-rini",
+      "slug": "dapur-mbak-rini",
+      "title": "Dapur Mbak Rini",
+      "creator": "Nadia Putri",
+      "genre": "Kuliner",
+      "scheduleDay": "Minggu",
+      "coverUrl": "/src/assets/images/cover_dapur_nenek_1798814939723.jpg",
+      "synopsis": "Resep turun-temurun, aroma daun pandan pagi, dan obrolan hangat tetangga desa di setiap mangkuk soto yang mengepul dari dapur sederhana milik Rini.",
+      "rating": 9.5,
+      "viewsCount": 64800,
+      "likesCount": 10940,
+      "subscribersCount": 8420,
+      "isFeatured": false,
+      "isOngoing": true,
+      "updatedAt": "2026-12-24T08:00:00.000Z",
+      "episodes": [
+        {
+          "id": "ep-dapur-01",
+          "seriesId": "series-dapur-mbak-rini",
+          "episodeNumber": 1,
+          "title": "Kuah Hangat Minggu Pagi",
+          "creatorNote": "Jangan lupa baca sambil siapin sarapan favoritmu!",
+          "thumbnailUrl": "/src/assets/images/cover_dapur_nenek_1798814939723.jpg",
+          "status": "published",
+          "publishedAt": "2026-12-24T08:00:00.000Z",
+          "viewsCount": 64800,
+          "likesCount": 10940,
+          "commentsCount": 0,
+          "panels": [
+            {
+              "id": "panel-dapur-ep1-01",
+              "orderIndex": 0,
+              "imageUrl": "/src/assets/images/cover_dapur_nenek_1798814939723.jpg",
+              "fileName": "dapur-mbak-rini-ep1-cover.jpg",
+              "fileSizeBytes": 495000
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "id": "cmt-whisper-01",
+      "episodeId": "ep-whisper-01",
+      "authorName": "Dinda Larasati",
+      "content": "Suka banget sama cara Syarla jelasin ragam budaya Banyuwangi! Baru tahu juga ada perbedaan Seblang Olehsari dan Bakungan.",
+      "likesCount": 84,
+      "createdAt": "2026-12-29T03:15:00.000Z"
+    },
+    {
+      "id": "cmt-whisper-02",
+      "episodeId": "ep-whisper-01",
+      "authorName": "Fajar Pratama",
+      "content": "Samu beneran ACE kelompoknya, langsung nyebut Gandrung, Kebo-keboan, sampai Petik Laut. Ditunggu episode 2!",
+      "likesCount": 52,
+      "createdAt": "2026-12-29T06:40:00.000Z"
+    },
+    {
+      "id": "cmt-whisper-03",
+      "episodeId": "ep-whisper-01",
+      "authorName": "Mei Anggraini",
+      "content": "Visual warna pastel dan panelnya nyaman banget di-scroll kayak Webtoon asli. Semangat terus kreator!",
+      "likesCount": 39,
+      "createdAt": "2026-12-30T01:20:00.000Z"
+    },
+    {
+      "id": "cmt-kotagede-01",
+      "episodeId": "ep-kotagede-01",
+      "authorName": "Rendi Saputra",
+      "content": "Atmosfer sore di Jogjanya kerasa banget, adem lihatnya.",
+      "likesCount": 21,
+      "createdAt": "2026-12-27T11:00:00.000Z"
+    }
+  ]
+}
