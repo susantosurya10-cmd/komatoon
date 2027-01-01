@@ -5,6 +5,7 @@ import { HomeView } from './components/HomeView.tsx';
 import { SeriesDetailView } from './components/SeriesDetailView.tsx';
 import { WebtoonReaderView } from './components/WebtoonReaderView.tsx';
 import { UploadStudioView } from './components/UploadStudioView.tsx';
+import { SHOW_UPLOAD_EPISODE } from './config/features.ts';
 
 function loadSetFromStorage(key: string): Set<string> {
   try {
@@ -254,7 +255,7 @@ export default function App() {
               }}
             />
           )
-        ) : route === 'studio' ? (
+        ) : route === 'studio' && SHOW_UPLOAD_EPISODE ? (
           <UploadStudioView
             seriesList={seriesList}
             initialSeriesId={studioSeriesId}
@@ -304,9 +305,11 @@ export default function App() {
             <button type="button" onClick={() => handleNavigate('popular')} className="hover:text-neutral-900 cursor-pointer">
               Populer
             </button>
-            <button type="button" onClick={() => handleNavigate('studio')} className="hover:text-neutral-900 cursor-pointer">
-              Studio Kreator
-            </button>
+            {SHOW_UPLOAD_EPISODE && (
+              <button type="button" onClick={() => handleNavigate('studio')} className="hover:text-neutral-900 cursor-pointer">
+                Studio Kreator
+              </button>
+            )}
           </div>
         </div>
       </footer>

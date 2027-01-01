@@ -1,4 +1,5 @@
 import { Upload } from 'lucide-react';
+import { SHOW_UPLOAD_EPISODE } from '../config/features.ts';
 
 export type AppRoute = 'home' | 'schedule' | 'popular' | 'studio' | 'series' | 'reader';
 
@@ -11,7 +12,7 @@ const NAV_LINKS: Array<{ key: 'home' | 'schedule' | 'popular' | 'studio'; label:
   { key: 'home', label: 'Beranda' },
   { key: 'schedule', label: 'Jadwal' },
   { key: 'popular', label: 'Populer' },
-  { key: 'studio', label: 'Terbitan' },
+  ...(SHOW_UPLOAD_EPISODE ? [{ key: 'studio' as const, label: 'Terbitan' }] : []),
 ];
 
 export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
@@ -28,10 +29,10 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
           Koma<span className="text-[#009944]">Toon</span>
         </button>
 
-        {/* Zone 2: 4 single-line navigation links */}
+        {/* Zone 2: Navigation links */}
         <nav
           aria-label="Navigasi utama"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-600"
+          className={`${SHOW_UPLOAD_EPISODE ? 'hidden md:flex' : 'flex'} items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-neutral-600`}
         >
           {NAV_LINKS.map((link) => {
             const isActive =
@@ -54,17 +55,19 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary action button */}
-        <div className="flex items-center shrink-0">
-          <button
-            type="button"
-            onClick={() => onNavigate('studio')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#009944] hover:bg-[#007a36] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#009944]"
-          >
-            <Upload className="w-4 h-4 shrink-0" strokeWidth={2} />
-            <span>Upload Episode</span>
-          </button>
-        </div>
+        {/* Zone 3: Primary action button (hidden while SHOW_UPLOAD_EPISODE is false) */}
+        {SHOW_UPLOAD_EPISODE && (
+          <div className="flex items-center shrink-0">
+            <button
+              type="button"
+              onClick={() => onNavigate('studio')}
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#009944] hover:bg-[#007a36] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#009944]"
+            >
+              <Upload className="w-4 h-4 shrink-0" strokeWidth={2} />
+              <span>Upload Episode</span>
+            </button>
+          </div>
+        )}
       </div>
     </header>
   );

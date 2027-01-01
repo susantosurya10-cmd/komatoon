@@ -9,6 +9,7 @@ import {
   sortByPopularity,
 } from '../utils/comicLogic.ts';
 import { ComicCover } from './ComicCover.tsx';
+import { SHOW_UPLOAD_EPISODE } from '../config/features.ts';
 
 interface HomeViewProps {
   series: SeriesSummary[];
@@ -308,13 +309,15 @@ export function HomeView({
                     Reset Filter
                   </button>
                 )}
-                <button
-                  type="button"
-                  onClick={onOpenStudio}
-                  className="px-4 py-2 text-sm font-semibold text-white bg-[#009944] hover:bg-[#007a36] rounded-lg cursor-pointer"
-                >
-                  Upload Komik Baru
-                </button>
+                {SHOW_UPLOAD_EPISODE && (
+                  <button
+                    type="button"
+                    onClick={onOpenStudio}
+                    className="px-4 py-2 text-sm font-semibold text-white bg-[#009944] hover:bg-[#007a36] rounded-lg cursor-pointer"
+                  >
+                    Upload Komik Baru
+                  </button>
+                )}
               </div>
             </div>
           ) : (
@@ -390,13 +393,15 @@ export function HomeView({
                 Berdasarkan total pembaca dan jumlah suka terbanyak.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={onOpenStudio}
-              className="hidden sm:inline-flex text-sm font-semibold text-[#007a36] hover:text-[#005c28] cursor-pointer whitespace-nowrap"
-            >
-              Terbitkan komikmu
-            </button>
+            {SHOW_UPLOAD_EPISODE && (
+              <button
+                type="button"
+                onClick={onOpenStudio}
+                className="hidden sm:inline-flex text-sm font-semibold text-[#007a36] hover:text-[#005c28] cursor-pointer whitespace-nowrap"
+              >
+                Terbitkan komikmu
+              </button>
+            )}
           </div>
 
           <ol className="divide-y divide-neutral-200/80">

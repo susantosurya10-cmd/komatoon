@@ -11,6 +11,7 @@ import {
 import type { ComicSeries } from '../types/comic.ts';
 import { formatCompactId } from '../utils/comicLogic.ts';
 import { ComicCover } from './ComicCover.tsx';
+import { SHOW_UPLOAD_EPISODE } from '../config/features.ts';
 
 interface SeriesDetailViewProps {
   series: ComicSeries;
@@ -143,20 +144,24 @@ export function SeriesDetailView({
               {series.episodes.length} episode tersedia
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onUploadForSeries(series.id)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-[#007a36] bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Tambah Episode</span>
-          </button>
+          {SHOW_UPLOAD_EPISODE && (
+            <button
+              type="button"
+              onClick={() => onUploadForSeries(series.id)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-[#007a36] bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Tambah Episode</span>
+            </button>
+          )}
         </div>
 
         {series.episodes.length === 0 ? (
           <div className="py-14 text-center text-neutral-600">
             <p className="font-medium text-neutral-900">Belum ada episode di komik ini.</p>
-            <p className="text-sm mt-1">Klik Tambah Episode untuk mengunggah halaman pertama.</p>
+            {SHOW_UPLOAD_EPISODE && (
+              <p className="text-sm mt-1">Klik Tambah Episode untuk mengunggah halaman pertama.</p>
+            )}
           </div>
         ) : (
           <ul className="divide-y divide-neutral-200/80">

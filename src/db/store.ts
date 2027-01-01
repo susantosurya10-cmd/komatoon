@@ -23,7 +23,9 @@ interface LocalDbPayload {
   comments: CommentItem[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL
+  ? path.resolve('/tmp', 'komatoon-data')
+  : path.resolve(process.cwd(), 'data');
 const LOCAL_DB_FILE = path.join(DATA_DIR, 'komatoon-db.json');
 
 let warnedInvalidDbUrl = false;
