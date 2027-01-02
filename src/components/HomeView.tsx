@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Heart, Search, Star, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import type { ScheduleDay, SeriesSummary } from '../types/comic.ts';
 import {
   DAY_SHORT_LABELS,
   SCHEDULE_DAYS,
   filterSeries,
-  formatCompactId,
   sortByPopularity,
 } from '../utils/comicLogic.ts';
 import { ComicCover } from './ComicCover.tsx';
@@ -14,7 +13,6 @@ import { SHOW_UPLOAD_EPISODE } from '../config/features.ts';
 interface HomeViewProps {
   series: SeriesSummary[];
   initialSection?: 'home' | 'schedule' | 'popular';
-  subscribedIds: Set<string>;
   onOpenSeries: (seriesId: string) => void;
   onReadFirstEpisode: (seriesId: string) => void;
   onOpenStudio: () => void;
@@ -23,7 +21,6 @@ interface HomeViewProps {
 export function HomeView({
   series,
   initialSection = 'home',
-  subscribedIds,
   onOpenSeries,
   onReadFirstEpisode,
   onOpenStudio,
@@ -88,12 +85,7 @@ export function HomeView({
               <div className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-neutral-600 tabular-nums">
                 <span>Karya {featured.creator}</span>
                 <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1 font-semibold text-neutral-900">
-                  <Star className="w-3.5 h-3.5 fill-[#00DC64] text-[#009944]" aria-hidden="true" />
-                  {featured.rating.toFixed(1)}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>{formatCompactId(featured.viewsCount)} pembaca</span>
+                <span>{featured.episodeCount} episode</span>
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-4">
                 <button
@@ -151,12 +143,7 @@ export function HomeView({
                   <div className="mt-4 flex items-center gap-3 text-sm text-neutral-600 tabular-nums">
                     <span>Karya {featured.creator}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-neutral-900">
-                      <Star className="w-3.5 h-3.5 fill-[#00DC64] text-[#009944]" aria-hidden="true" />
-                      {featured.rating.toFixed(1)}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{formatCompactId(featured.viewsCount)} pembaca</span>
+                    <span>{featured.episodeCount} episode</span>
                   </div>
 
                   <div className="mt-7 flex items-center gap-4">
@@ -322,55 +309,42 @@ export function HomeView({
             </div>
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-              {filteredSeries.map((item) => {
-                const isSub = subscribedIds.has(item.id);
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => onOpenSeries(item.id)}
-                    className="group text-left flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009944] rounded-xl"
-                  >
-                    <div className="relative w-full aspect-[3/4] overflow-hidden rounded-xl bg-neutral-100 border border-neutral-200/80">
-                      <ComicCover
-                        src={item.coverUrl}
-                        alt={`Sampul komik ${item.title}`}
-                        title={item.title}
-                        className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                      />
-                      <div
-                        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none"
-                        aria-hidden="true"
-                      />
-                      <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[11px] font-medium text-white tabular-nums">
-                        <span>{item.scheduleDay}</span>
-                        <span className="inline-flex items-center gap-1">
-                          <Heart className="w-3 h-3 fill-[#00DC64] text-[#00DC64]" aria-hidden="true" />
-                          {formatCompactId(item.likesCount)}
-                        </span>
-                      </div>
+              {filteredSeries.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onOpenSeries(item.id)}
+                  className="group text-left flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009944] rounded-xl"
+                >
+                  <div className="relative w-full aspect-[3/4] overflow-hidden rounded-xl bg-neutral-100 border border-neutral-200/80">
+                    <ComicCover
+                      src={item.coverUrl}
+                      alt={`Sampul komik ${item.title}`}
+                      title={item.title}
+                      className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div
+                      className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-[11px] font-medium text-white tabular-nums">
+                      <span>{item.scheduleDay}</span>
                     </div>
+                  </div>
 
-                    <div className="pt-3 flex flex-col gap-1">
-                      <p className="text-[12px] text-neutral-500 truncate">
-                        {item.genre}
-                        <span aria-hidden="true"> · </span>
-                        <span className="tabular-nums">Ep. {item.latestEpisodeNumber || 0}</span>
-                        {isSub && (
-                          <>
-                            <span aria-hidden="true"> · </span>
-                            <span className="text-[#007a36] font-semibold">Berlangganan</span>
-                          </>
-                        )}
-                      </p>
-                      <h3 className="font-display text-[15px] sm:text-base font-bold text-neutral-950 group-hover:text-[#007a36] transition-colors line-clamp-1">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-neutral-600 truncate">{item.creator}</p>
-                    </div>
-                  </button>
-                );
-              })}
+                  <div className="pt-3 flex flex-col gap-1">
+                    <p className="text-[12px] text-neutral-500 truncate">
+                      {item.genre}
+                      <span aria-hidden="true"> · </span>
+                      <span className="tabular-nums">Ep. {item.latestEpisodeNumber || 0}</span>
+                    </p>
+                    <h3 className="font-display text-[15px] sm:text-base font-bold text-neutral-950 group-hover:text-[#007a36] transition-colors line-clamp-1">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-neutral-600 truncate">{item.creator}</p>
+                  </div>
+                </button>
+              ))}
             </div>
           )}
         </section>
@@ -378,7 +352,7 @@ export function HomeView({
 
       {/* Top Popular Ranking */}
       <section
-        aria-label="Peringkat Populer"
+        aria-label="Koleksi Pilihan"
         className={`bg-neutral-50 border-t border-neutral-200/80 ${
           initialSection === 'popular' ? 'min-h-[60vh]' : ''
         }`}
@@ -387,10 +361,10 @@ export function HomeView({
           <div className="flex items-end justify-between gap-4 pb-6 border-b border-neutral-200">
             <div>
               <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-neutral-950">
-                Paling Populer
+                Koleksi Pilihan
               </h2>
               <p className="mt-1 text-sm text-neutral-600">
-                Berdasarkan total pembaca dan jumlah suka terbanyak.
+                Daftar komik unggulan yang tersedia untuk dibaca.
               </p>
             </div>
             {SHOW_UPLOAD_EPISODE && (
@@ -441,10 +415,10 @@ export function HomeView({
 
                   <div className="hidden sm:flex flex-col items-end text-right shrink-0 tabular-nums">
                     <span className="text-sm font-semibold text-neutral-900">
-                      {formatCompactId(item.viewsCount)} pembaca
+                      {item.episodeCount} episode
                     </span>
                     <span className="text-xs text-neutral-500 mt-0.5">
-                      {item.episodeCount} episode · {item.rating.toFixed(1)}
+                      {item.scheduleDay}
                     </span>
                   </div>
                 </button>

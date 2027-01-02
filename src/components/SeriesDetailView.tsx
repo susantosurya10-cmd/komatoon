@@ -1,36 +1,24 @@
 import {
   ArrowLeft,
-  Bell,
-  BellRing,
   BookOpen,
-  Heart,
-  MessageSquare,
   Plus,
-  Star,
 } from 'lucide-react';
 import type { ComicSeries } from '../types/comic.ts';
-import { formatCompactId } from '../utils/comicLogic.ts';
 import { ComicCover } from './ComicCover.tsx';
 import { SHOW_UPLOAD_EPISODE } from '../config/features.ts';
 
 interface SeriesDetailViewProps {
   series: ComicSeries;
-  isSubscribed: boolean;
-  isSubscribing: boolean;
   readEpisodeIds: Set<string>;
   onBack: () => void;
-  onToggleSubscribe: () => void;
   onReadEpisode: (episodeId: string) => void;
   onUploadForSeries: (seriesId: string) => void;
 }
 
 export function SeriesDetailView({
   series,
-  isSubscribed,
-  isSubscribing,
   readEpisodeIds,
   onBack,
-  onToggleSubscribe,
   onReadEpisode,
   onUploadForSeries,
 }: SeriesDetailViewProps) {
@@ -82,14 +70,10 @@ export function SeriesDetailView({
                 {series.synopsis}
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-neutral-600 tabular-nums">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-neutral-900">
-                  <Star className="w-4 h-4 fill-[#00DC64] text-[#009944]" aria-hidden="true" />
-                  {series.rating.toFixed(1)}
-                </span>
-                <span>{formatCompactId(series.viewsCount)} pembaca</span>
-                <span>{formatCompactId(series.likesCount)} suka</span>
-                <span>{formatCompactId(series.subscribersCount)} langganan</span>
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-neutral-600 tabular-nums">
+                <span>{series.episodes.length} episode tersedia</span>
+                <span aria-hidden="true">·</span>
+                <span>{series.isOngoing ? 'Berjalan' : 'Tamat'}</span>
               </div>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -103,30 +87,6 @@ export function SeriesDetailView({
                     <span>Baca Episode {firstEpisode.episodeNumber}</span>
                   </button>
                 )}
-
-                <button
-                  type="button"
-                  disabled={isSubscribing}
-                  onClick={onToggleSubscribe}
-                  aria-pressed={isSubscribed}
-                  className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap disabled:opacity-60 ${
-                    isSubscribed
-                      ? 'bg-neutral-950 text-white border-neutral-950 hover:bg-neutral-800'
-                      : 'bg-white text-neutral-900 border-neutral-300 hover:bg-neutral-100'
-                  }`}
-                >
-                  {isSubscribed ? (
-                    <>
-                      <BellRing className="w-4 h-4 text-[#00DC64]" />
-                      <span>Berlangganan</span>
-                    </>
-                  ) : (
-                    <>
-                      <Bell className="w-4 h-4" />
-                      <span>Langganan</span>
-                    </>
-                  )}
-                </button>
               </div>
             </div>
           </div>
@@ -207,17 +167,6 @@ export function SeriesDetailView({
                       <h3 className="font-display text-base font-bold text-neutral-950 group-hover:text-[#007a36] transition-colors mt-1 truncate">
                         {ep.title}
                       </h3>
-                    </div>
-
-                    <div className="hidden sm:flex items-center gap-4 text-xs text-neutral-500 tabular-nums shrink-0">
-                      <span className="inline-flex items-center gap-1">
-                        <Heart className="w-3.5 h-3.5" aria-hidden="true" />
-                        {formatCompactId(ep.likesCount)}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
-                        {ep.commentsCount}
-                      </span>
                     </div>
                   </button>
                 </li>

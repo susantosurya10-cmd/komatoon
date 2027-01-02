@@ -4,17 +4,12 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Heart,
-  MessageSquare,
-  Send,
   Share2,
-  ThumbsUp,
 } from 'lucide-react';
-import type { ComicSeries, CommentItem, Episode } from '../types/comic.ts';
+import type { ComicSeries, Episode } from '../types/comic.ts';
 import {
   calculateScrollProgress,
   findAdjacentEpisodes,
-  formatCompactId,
 } from '../utils/comicLogic.ts';
 
 type ReaderTheme = 'light' | 'sepia' | 'dark';
@@ -23,10 +18,10 @@ type ReadingMode = 'vertical' | 'paged';
 interface WebtoonReaderViewProps {
   series: ComicSeries;
   episode: Episode;
-  isLiked: boolean;
+  isLiked?: boolean;
   onBackToSeries: () => void;
   onSelectEpisode: (episodeId: string) => void;
-  onToggleLike: (episodeId: string) => void;
+  onToggleLike?: (episodeId: string) => void;
 }
 
 const THEME_STYLES: Record<ReaderTheme, { outer: string; card: string; text: string; muted: string; border: string; bar: string }> = {
@@ -59,10 +54,8 @@ const THEME_STYLES: Record<ReaderTheme, { outer: string; card: string; text: str
 export function WebtoonReaderView({
   series,
   episode,
-  isLiked,
   onBackToSeries,
   onSelectEpisode,
-  onToggleLike,
 }: WebtoonReaderViewProps) {
   const [theme, setTheme] = useState<ReaderTheme>('light');
   const [mode, setMode] = useState<ReadingMode>('vertical');
@@ -70,14 +63,6 @@ export function WebtoonReaderView({
   const [scrollProgress, setScrollProgress] = useState(0);
   const [hudVisible, setHudVisible] = useState(true);
   const [copied, setCopied] = useState(false);
-
-  const [comments, setComments] = useState<CommentItem[]>([]);
-  const [commentsLoading, setCommentsLoading] = useState(true);
-  const [authorName, setAuthorName] = useState('');
-  const [commentText, setCommentText] = useState('');
-  const [commentError, setCommentError] = useState('');
-  const [postingComment, setPostingComment] = useState(false);
-  const [likedCommentIds, setLikedCommentIds] = useState<Set<string>>(() => new Set());
 
   const lastScrollY = useRef(0);
   const styles = THEME_STYLES[theme];
@@ -87,33 +72,12 @@ export function WebtoonReaderView({
     [series.episodes, episode.id]
   );
 
-  // Reset reader scroll & load comments whenever episode changes
+  // Reset reader scroll whenever episode changes
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     setPageIndex(0);
     setScrollProgress(0);
     setHudVisible(true);
-
-    // Record view
-    fetch(`/api/episodes/${episode.id}/view`, { method: 'POST' }).catch(() => {});
-
-    let cancelled = false;
-    setCommentsLoading(true);
-    fetch(`/api/episodes/${episode.id}/comments`)
-      .then((res) => (res.ok ? res.json() : { comments: [] }))
-      .then((data) => {
-        if (!cancelled) {
-          setComments(Array.isArray(data.comments) ? data.comments : []);
-          setCommentsLoading(false);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setCommentsLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
   }, [episode.id]);
 
   // Scroll progress tracking + subtle auto-hide top bar on downward scroll
@@ -167,50 +131,6 @@ export function WebtoonReaderView({
       setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
-    }
-  };
-
-  const handlePostComment = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setCommentError('');
-    if (authorName.trim().length < 2 || commentText.trim().length < 2) {
-      setCommentError('Nama dan komentar minimal 2 karakter.');
-      return;
-    }
-    setPostingComment(true);
-    try {
-      const res = await fetch(`/api/episodes/${episode.id}/comments`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          authorName: authorName.trim(),
-          content: commentText.trim(),
-        }),
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || 'Gagal mengirim komentar.');
-      }
-      const data = await res.json();
-      setComments((prevComments) => [data.comment, ...prevComments]);
-      setCommentText('');
-    } catch (err) {
-      setCommentError(err instanceof Error ? err.message : 'Gagal mengirim komentar.');
-    } finally {
-      setPostingComment(false);
-    }
-  };
-
-  const handleLikeComment = async (commentId: string) => {
-    if (likedCommentIds.has(commentId)) return;
-    setLikedCommentIds((s) => new Set(s).add(commentId));
-    setComments((list) =>
-      list.map((c) => (c.id === commentId ? { ...c, likesCount: c.likesCount + 1 } : c))
-    );
-    try {
-      await fetch(`/api/comments/${commentId}/like`, { method: 'POST' });
-    } catch {
-      // ignore optimistic failure
     }
   };
 
@@ -388,7 +308,7 @@ export function WebtoonReaderView({
           </div>
         )}
 
-        {/* Bottom Creator Note, Actions & Prev/Next Episode */}
+        {/* Bottom Creator Note, Share & Prev/Next Episode */}
         <section className="max-w-[760px] mx-auto px-4 mt-8">
           <div className={`rounded-xl border p-5 sm:p-6 ${styles.card} ${styles.border}`}>
             {episode.creatorNote && (
@@ -399,30 +319,14 @@ export function WebtoonReaderView({
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => onToggleLike(episode.id)}
-                  aria-pressed={isLiked}
-                  className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors cursor-pointer tabular-nums ${
-                    isLiked
-                      ? 'bg-[#009944] text-white border-[#009944]'
-                      : `${styles.border} hover:bg-black/5`
-                  }`}
-                >
-                  <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} />
-                  <span>{formatCompactId(episode.likesCount)}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleShare}
-                  className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors cursor-pointer ${styles.border} hover:bg-black/5`}
-                >
-                  {copied ? <Check className="w-4 h-4 text-[#009944]" /> : <Share2 className="w-4 h-4" />}
-                  <span>{copied ? 'Tautan Disalin' : 'Bagikan'}</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleShare}
+                className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors cursor-pointer ${styles.border} hover:bg-black/5`}
+              >
+                {copied ? <Check className="w-4 h-4 text-[#009944]" /> : <Share2 className="w-4 h-4" />}
+                <span>{copied ? 'Tautan Disalin' : 'Bagikan'}</span>
+              </button>
 
               <div className="flex items-center gap-2">
                 <button
@@ -445,102 +349,6 @@ export function WebtoonReaderView({
                 </button>
               </div>
             </div>
-          </div>
-
-          {/* Reader Comments */}
-          <div className={`rounded-xl border p-5 sm:p-6 mt-6 ${styles.card} ${styles.border}`}>
-            <div className="flex items-center gap-2 mb-5">
-              <MessageSquare className="w-4 h-4 text-[#009944]" />
-              <h2 className="font-display text-lg font-bold">
-                Komentar Pembaca{' '}
-                <span className={`font-mono text-sm font-normal tabular-nums ${styles.muted}`}>
-                  ({comments.length})
-                </span>
-              </h2>
-            </div>
-
-            <form onSubmit={handlePostComment} className={`pb-6 mb-6 border-b ${styles.border} space-y-3`}>
-              <div>
-                <label htmlFor="comment-author" className={`block text-xs font-semibold mb-1 ${styles.muted}`}>
-                  Nama
-                </label>
-                <input
-                  id="comment-author"
-                  type="text"
-                  value={authorName}
-                  onChange={(e) => setAuthorName(e.target.value)}
-                  placeholder="Nama panggilanmu"
-                  maxLength={60}
-                  className={`w-full sm:w-64 px-3 py-2 text-sm rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-[#009944]/40 focus:border-[#009944] ${styles.border}`}
-                />
-              </div>
-              <div>
-                <label htmlFor="comment-content" className={`block text-xs font-semibold mb-1 ${styles.muted}`}>
-                  Komentar
-                </label>
-                <textarea
-                  id="comment-content"
-                  rows={3}
-                  value={commentText}
-                  onChange={(e) => setCommentText(e.target.value)}
-                  placeholder="Tulis pendapatmu tentang episode ini..."
-                  maxLength={800}
-                  className={`w-full px-3 py-2 text-sm rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-[#009944]/40 focus:border-[#009944] ${styles.border}`}
-                />
-              </div>
-              {commentError && (
-                <p className="text-xs font-medium text-red-600" role="alert">
-                  {commentError}
-                </p>
-              )}
-              <button
-                type="submit"
-                disabled={postingComment}
-                className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white bg-[#009944] hover:bg-[#007a36] rounded-lg transition-colors cursor-pointer disabled:opacity-60"
-              >
-                <Send className="w-4 h-4" />
-                <span>{postingComment ? 'Mengirim...' : 'Kirim Komentar'}</span>
-              </button>
-            </form>
-
-            {commentsLoading ? (
-              <p className={`text-sm ${styles.muted}`}>Memuat komentar...</p>
-            ) : comments.length === 0 ? (
-              <p className={`text-sm ${styles.muted}`}>
-                Belum ada komentar. Jadilah yang pertama berkomentar!
-              </p>
-            ) : (
-              <ul className={`divide-y ${styles.border}`}>
-                {comments.map((cmt) => {
-                  const dateText = new Date(cmt.createdAt).toLocaleDateString('id-ID', {
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric',
-                  });
-                  const liked = likedCommentIds.has(cmt.id);
-                  return (
-                    <li key={cmt.id} className="py-4">
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-semibold text-sm">{cmt.authorName}</span>
-                        <span className={styles.muted}>{dateText}</span>
-                      </div>
-                      <p className="mt-1.5 text-sm leading-relaxed">{cmt.content}</p>
-                      <button
-                        type="button"
-                        onClick={() => handleLikeComment(cmt.id)}
-                        disabled={liked}
-                        className={`mt-2 inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer tabular-nums ${
-                          liked ? 'text-[#009944]' : styles.muted
-                        }`}
-                      >
-                        <ThumbsUp className="w-3.5 h-3.5" />
-                        <span>{cmt.likesCount}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
           </div>
         </section>
       </main>

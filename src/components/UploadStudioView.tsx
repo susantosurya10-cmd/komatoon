@@ -977,7 +977,7 @@ export function UploadStudioView({
                           Ep. {ep.episodeNumber}: {ep.title}
                         </p>
                         <p className="text-xs text-neutral-500 tabular-nums">
-                          {ep.panels.length} panel · {ep.viewsCount.toLocaleString('id-ID')} pembaca
+                          {ep.panels.length} panel
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">

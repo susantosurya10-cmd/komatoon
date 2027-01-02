@@ -11,7 +11,7 @@ interface NavbarProps {
 const NAV_LINKS: Array<{ key: 'home' | 'schedule' | 'popular' | 'studio'; label: string }> = [
   { key: 'home', label: 'Beranda' },
   { key: 'schedule', label: 'Jadwal' },
-  { key: 'popular', label: 'Populer' },
+  { key: 'popular', label: 'Pilihan' },
   ...(SHOW_UPLOAD_EPISODE ? [{ key: 'studio' as const, label: 'Terbitan' }] : []),
 ];
 

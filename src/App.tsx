@@ -42,16 +42,12 @@ export default function App() {
   const [studioSeriesId, setStudioSeriesId] = useState<string | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
 
-  const [subscribedIds, setSubscribedIds] = useState<Set<string>>(() =>
-    loadSetFromStorage('komatoon_subscribed')
-  );
   const [likedEpisodeIds, setLikedEpisodeIds] = useState<Set<string>>(() =>
     loadSetFromStorage('komatoon_liked_episodes')
   );
   const [readEpisodeIds, setReadEpisodeIds] = useState<Set<string>>(() =>
     loadSetFromStorage('komatoon_read_episodes')
   );
-  const [isSubscribing, setIsSubscribing] = useState(false);
 
   const fetchSeriesList = useCallback(async () => {
     setLoadError('');
@@ -120,39 +116,6 @@ export default function App() {
       return next;
     });
     setRoute('reader');
-  };
-
-  const handleToggleSubscribe = async () => {
-    if (!activeSeries) return;
-    const currentlySub = subscribedIds.has(activeSeries.id);
-    const action = currentlySub ? 'unsubscribe' : 'subscribe';
-    setIsSubscribing(true);
-    try {
-      const res = await fetch(`/api/series/${activeSeries.id}/subscribe`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action }),
-      });
-      if (!res.ok) return;
-      const data = await res.json();
-      setActiveSeries((prev) =>
-        prev ? { ...prev, subscribersCount: data.subscribersCount } : null
-      );
-      setSeriesList((list) =>
-        list.map((s) =>
-          s.id === activeSeries.id ? { ...s, subscribersCount: data.subscribersCount } : s
-        )
-      );
-      setSubscribedIds((prev) => {
-        const next = new Set(prev);
-        if (currentlySub) next.delete(activeSeries.id);
-        else next.add(activeSeries.id);
-        saveSetToStorage('komatoon_subscribed', next);
-        return next;
-      });
-    } finally {
-      setIsSubscribing(false);
-    }
   };
 
   const handleToggleLike = async (episodeId: string) => {
@@ -247,11 +210,8 @@ export default function App() {
           ) : (
             <SeriesDetailView
               series={activeSeries}
-              isSubscribed={subscribedIds.has(activeSeries.id)}
-              isSubscribing={isSubscribing}
               readEpisodeIds={readEpisodeIds}
               onBack={() => handleNavigate('home')}
-              onToggleSubscribe={handleToggleSubscribe}
               onReadEpisode={handleReadEpisode}
               onUploadForSeries={(sid) => {
                 setStudioSeriesId(sid);
@@ -290,7 +250,6 @@ export default function App() {
           <HomeView
             series={seriesList}
             initialSection={route === 'schedule' || route === 'popular' ? route : 'home'}
-            subscribedIds={subscribedIds}
             onOpenSeries={handleOpenSeries}
             onReadFirstEpisode={handleReadFirstEpisode}
             onOpenStudio={() => {
@@ -316,7 +275,7 @@ export default function App() {
               Jadwal
             </button>
             <button type="button" onClick={() => handleNavigate('popular')} className="hover:text-neutral-900 cursor-pointer">
-              Populer
+              Pilihan
             </button>
             {SHOW_UPLOAD_EPISODE && (
               <button type="button" onClick={() => handleNavigate('studio')} className="hover:text-neutral-900 cursor-pointer">
