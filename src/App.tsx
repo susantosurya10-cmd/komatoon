@@ -1,11 +1,16 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import type { ComicSeries, SeriesSummary } from './types/comic.ts';
 import { Navbar, type AppRoute } from './components/Navbar.tsx';
 import { HomeView } from './components/HomeView.tsx';
 import { SeriesDetailView } from './components/SeriesDetailView.tsx';
 import { WebtoonReaderView } from './components/WebtoonReaderView.tsx';
-import { UploadStudioView } from './components/UploadStudioView.tsx';
 import { SHOW_UPLOAD_EPISODE } from './config/features.ts';
+
+const UploadStudioView = lazy(() =>
+  import('./components/UploadStudioView.tsx').then((mod) => ({
+    default: mod.UploadStudioView,
+  }))
+);
 
 function loadSetFromStorage(key: string): Set<string> {
   try {
@@ -256,23 +261,31 @@ export default function App() {
             />
           )
         ) : route === 'studio' && SHOW_UPLOAD_EPISODE ? (
-          <UploadStudioView
-            seriesList={seriesList}
-            initialSeriesId={studioSeriesId}
-            onEpisodePublished={async (sid, epId) => {
-              await fetchSeriesList();
-              const loaded = await loadSeriesDetail(sid);
-              if (loaded) {
-                setActiveEpisodeId(epId);
-                setRoute('reader');
-              }
-            }}
-            onSeriesCreated={(newSeries) => {
-              setSeriesList((prev) => [newSeries, ...prev]);
-            }}
-            onOpenSeries={handleOpenSeries}
-            onDataChanged={fetchSeriesList}
-          />
+          <Suspense
+            fallback={
+              <div className="max-w-[1040px] mx-auto px-4 py-20 text-center text-sm text-neutral-500">
+                Memuat Studio Kreator...
+              </div>
+            }
+          >
+            <UploadStudioView
+              seriesList={seriesList}
+              initialSeriesId={studioSeriesId}
+              onEpisodePublished={async (sid, epId) => {
+                await fetchSeriesList();
+                const loaded = await loadSeriesDetail(sid);
+                if (loaded) {
+                  setActiveEpisodeId(epId);
+                  setRoute('reader');
+                }
+              }}
+              onSeriesCreated={(newSeries) => {
+                setSeriesList((prev) => [newSeries, ...prev]);
+              }}
+              onOpenSeries={handleOpenSeries}
+              onDataChanged={fetchSeriesList}
+            />
+          </Suspense>
         ) : (
           <HomeView
             series={seriesList}

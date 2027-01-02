@@ -23,7 +23,6 @@ import {
   formatBytes,
   moveItemInArray,
 } from '../utils/comicLogic.ts';
-import { slicePdfToComicPanels } from '../utils/pdfSlicer.ts';
 import {
   compressImageToWebp,
   uploadFileSmart,
@@ -171,6 +170,7 @@ export function UploadStudioView({
       setUploadMode('pdf');
       setSlicingPdf({ current: 0, total: 1 });
       try {
+        const { slicePdfToComicPanels } = await import('../utils/pdfSlicer.ts');
         const sliced = await slicePdfToComicPanels(pdfFile, (cur, total) => {
           setSlicingPdf({ current: cur, total });
         });
