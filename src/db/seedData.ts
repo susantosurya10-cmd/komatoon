@@ -18,7 +18,7 @@ export const SEED_SERIES: ComicSeries[] = [
     id: 'series-whisper-of-olehsari',
     slug: 'whisper-of-olehsari',
     title: 'Whisper of Olehsari',
-    creator: 'Yuli',
+    creator: 'Ara',
     genre: 'Budaya & Misteri',
     scheduleDay: 'Kamis',
     coverUrl: '/src/assets/images/cover_whisper_olehsari_1798814938536.jpg',
