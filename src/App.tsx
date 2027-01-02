@@ -265,7 +265,7 @@ export default function App() {
           <p>
             <span className="font-display font-bold text-neutral-900">KomaToon</span>
             <span aria-hidden="true"> · </span>
-            Platform Komik Webtoon Indonesia
+            Platform Komik Indonesia
           </p>
           <div className="flex items-center gap-5">
             <button type="button" onClick={() => handleNavigate('home')} className="hover:text-neutral-900 cursor-pointer">

@@ -199,7 +199,7 @@ export const SEED_COMMENTS: CommentItem[] = [
     id: 'cmt-whisper-03',
     episodeId: 'ep-whisper-01',
     authorName: 'Mei Anggraini',
-    content: 'Visual warna pastel dan panelnya nyaman banget di-scroll kayak Webtoon asli. Semangat terus kreator!',
+    content: 'Visual warna pastel dan panelnya nyaman banget di-scroll seperti komik digital profesional. Semangat terus kreator!',
     likesCount: 39,
     createdAt: '2026-12-30T01:20:00.000Z',
   },

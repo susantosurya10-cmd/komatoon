@@ -1,6 +1,6 @@
 {
   "name": "KomaToon",
-  "description": "Platform baca dan upload komik webtoon Indonesia dengan pembaca vertikal mulus, upload episode file besar secara bertahap (chunked/PDF), dan dukungan Neon PostgreSQL siap deploy ke Vercel.",
+  "description": "Platform baca dan upload komik Indonesia dengan pembaca vertikal mulus, upload episode file besar secara bertahap (chunked/PDF), dan dukungan Neon PostgreSQL siap deploy ke Vercel.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -213,6 +213,13 @@ async function ensureNeonInitialized(): Promise<void> {
             createdAt: new Date(c.createdAt),
           });
         }
+      } else {
+        await client`
+          UPDATE comic_series
+          SET creator = 'Ara'
+          WHERE id = 'series-whisper-of-olehsari'
+            AND creator <> 'Ara'
+        `;
       }
     })().catch((err) => {
       neonSeedPromise = null;

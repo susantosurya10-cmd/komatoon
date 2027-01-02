@@ -769,7 +769,7 @@ export function UploadStudioView({
                 </p>
                 <p className="mt-1 text-xs sm:text-sm text-neutral-600">
                   {uploadMode === 'pdf'
-                    ? 'Setiap halaman PDF otomatis dipotong menjadi panel webtoon berurutan di browser.'
+                    ? 'Setiap halaman PDF otomatis dipotong menjadi panel komik berurutan di browser.'
                     : 'Mendukung JPG, PNG, WebP resolusi tinggi. File besar otomatis dipecah per 2 MB (aman dari batas 4,5 MB Vercel).'}
                 </p>
 
@@ -914,7 +914,7 @@ export function UploadStudioView({
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-neutral-100">
                 <p className="text-xs text-neutral-500">
-                  Urutan file di atas akan ditampilkan vertikal tanpa jeda di pembaca webtoon.
+                  Urutan file di atas akan ditampilkan vertikal tanpa jeda di pembaca komik.
                 </p>
                 <button
                   type="submit"
